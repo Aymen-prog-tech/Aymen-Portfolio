@@ -1,0 +1,12 @@
+/* ==========================================
+   Portfolio stylesheet - Aymen Nigussie
+   ========================================== */
+/* ---------- Base ---------- */
+body {
+	background-color: #f4f6f9;
+	font-family: Arial, sans-serif;
+}
+
+h1 {
+	color: orange;
+}
