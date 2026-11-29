@@ -2,11 +2,22 @@
    Portfolio stylesheet - Aymen Nigussie
    ========================================== */
 /* Palette
-   Primary  #1f5fa8   (blue, same as the logo)
-   Dark     #22313f   (text)
-   Accent   hsl(37, 91%, 55%)   (orange)
-   Light    #f4f6f9   (page background)
+   Primary  #0b6f78   (teal)
+   Dark     #1c3238   (ink)
+   Accent   hsl(32, 90%, 58%)   (amber)
+   Light    #f4f7f6   (cool white)
 */
+:root {
+	--primary: #0b6f78;
+	--primary-dark: #07545d;
+	--deep-teal: #12424a;
+	--dark: #1c3238;
+	--accent: hsl(32, 90%, 58%);
+	--light: #f4f7f6;
+	--muted: #60777b;
+	--border: #d4dfdc;
+}
+
 /* ---------- Reset ---------- */
 * {
 	box-sizing: border-box;
@@ -19,9 +30,9 @@ html {
 
 body {
 	margin: 0;
-	background-color: #f4f6f9;
-	color: #22313f;
-	font-family: 'Poppins', Arial, sans-serif;
+	background-color: var(--light);
+	color: var(--dark);
+	font-family: 'DM Sans', Arial, sans-serif;
 	font-size: 1rem;
 	line-height: 1.6;
 }
@@ -36,12 +47,17 @@ main {
 header {
 	text-align: center;
 	padding: 2rem 1rem;
+	background-image: url("../images/pattern.png?v=2"),
+		linear-gradient(135deg, var(--primary), var(--deep-teal));
+	color: white;
 }
 
 footer {
 	text-align: center;
 	padding: 1.5rem 1rem;
 	margin-top: 3rem;
+	background-color: var(--dark);
+	color: rgba(255, 255, 255, 0.8);
 }
 
 #logo,
@@ -64,7 +80,7 @@ h3 {
 }
 
 h1 {
-	color: #1f5fa8;
+	color: var(--primary);
 	font-size: 2.5rem;
 	text-align: center;
 	font-weight: 700;
@@ -72,7 +88,7 @@ h1 {
 }
 
 h2 {
-	color: rgb(31, 95, 168);
+	color: rgb(11, 111, 120);
 	font-size: 1.8rem;
 	text-transform: uppercase;
 	letter-spacing: 2px;
@@ -80,24 +96,25 @@ h2 {
 }
 
 h3 {
-	color: hsl(212, 69%, 39%);
+	color: hsl(187, 82%, 25%);
 	font-size: 1.2rem;
 }
 
 mark {
-	background-color: rgba(245, 166, 35, 0.35);
+	background-color: rgba(240, 166, 80, 0.32);
 }
 
 /* ---------- Components ---------- */
 .tagline {
 	text-align: center;
 	font-size: 1.2rem;
-	color: #5a6b7d;
+	color: var(--muted);
 	letter-spacing: 1px;
 }
 
 .btn {
-	background-color: #1f5fa8;
+	background-color: var(--primary);
+	background-image: linear-gradient(135deg, var(--primary), var(--primary-dark));
 	color: white;
 	font-family: inherit;
 	font-size: 1rem;
@@ -108,44 +125,31 @@ mark {
 }
 
 .btn-secondary {
-	background-color: #5a6b7d;
+	background-color: var(--muted);
+	background-image: none;
+}
+
+header .btn {
+	background-color: var(--accent);
+	background-image: none;
+	color: var(--dark);
 }
 
 .card {
 	background-color: white;
 	padding: 1rem 1.5rem;
 	margin: 1rem 0;
-	border: 1px solid #d5dde8;
-	border-left: 4px solid hsl(37, 91%, 55%);
+	border: 1px solid var(--border);
+	border-left: 4px solid var(--accent);
 }
 
+/* ---------- Sections ---------- */
 #contact {
-	background-color: #e8eef6;
-}
-
-a {
-	color: #1f5fa8;
-	text-decoration: none;
-}
-
-blockquote {
-	font-size: 1.2em;
-	font-style: italic;
-}
-
-nav a {
-	display: inline-block;
-	padding: 0.5rem 1rem;
-	margin: 0.25rem;
-	border: 2px solid #1f5fa8;
-	font-weight: 600;
-	text-transform: uppercase;
-	font-size: 0.9rem;
-}
-
-label[for^="lvl"] {
-	display: inline-block;
-	width: 7rem;
+	background-image: linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.88)),
+		url("../images/contact-bg.jpg");
+	background-size: cover;
+	background-position: center;
+	background-attachment: fixed;
 }
 
 section,
@@ -155,88 +159,26 @@ aside {
 }
 
 aside {
-	border-left: 6px solid hsl(37, 91%, 55%);
+	border-left: 6px solid var(--accent);
+	background-image: radial-gradient(circle at top left, #fff0dc, white 70%);
 }
 
-.card img,
-video {
-	display: block;
-	max-width: 100%;
-	height: auto;
+/* ---------- Links and navigation ---------- */
+a {
+	color: var(--primary);
+	text-decoration: none;
 }
 
-iframe {
-	display: block;
-	max-width: 100%;
-}
-
-.card > p {
-	color: #5a6b7d;
-}
-
-h2 + p {
-	font-size: 1.1rem;
-}
-
-legend ~ label,
-legend ~ p label {
+nav a {
+	display: inline-block;
+	padding: 0.5rem 1rem;
+	margin: 0.25rem;
+	border: 2px solid var(--primary);
 	font-weight: 600;
-}
-
-code,
-pre {
-	font-family: 'Courier New', monospace;
-}
-
-/* ---------- Forms ---------- */
-input[type="text"],
-input[type="email"],
-input[type="number"],
-input[type="date"],
-select,
-textarea {
-	border: 2px solid #1f5fa8;
-	font-family: inherit;
-	font-size: 1rem;
-	padding: 0.4rem;
-}
-
-fieldset {
-	margin: 0 0 1rem;
-	padding: 1rem;
-	border: 2px solid #d5dde8;
-}
-
-table {
-	width: 100%;
-	border-collapse: collapse;
-}
-
-th,
-td {
-	padding: 0.5rem;
-	border: 1px solid #d5dde8;
-}
-
-#skills > ul > li:nth-child(1) ul {
-	list-style-type: square;
-}
-
-#skills > ul > li:nth-child(2) ul {
-	list-style-type: circle;
-}
-
-abbr[title] {
-	cursor: help;
-	text-decoration: underline dotted;
-}
-
-[class*="btn"] {
 	text-transform: uppercase;
-	letter-spacing: 1px;
+	font-size: 0.9rem;
 }
 
-/* ---------- Link icons ---------- */
 a[href^="https"]::after {
 	content: " \2197";
 }
@@ -258,49 +200,176 @@ a[href$=".html"]:not(nav a)::after {
 	content: " \2192";
 }
 
+a:link {
+	color: var(--primary);
+}
+
+a:visited {
+	color: #655478;
+}
+
+a:hover {
+	color: hsl(32, 85%, 40%);
+	text-decoration: underline;
+}
+
+a:active {
+	color: #a64735;
+}
+
+header h1 {
+	color: white;
+}
+
+header .tagline {
+	color: rgba(255, 255, 255, 0.85);
+}
+
+header nav a:link,
+header nav a:visited {
+	color: white;
+	border-color: rgba(255, 255, 255, 0.6);
+}
+
+header nav a:hover {
+	background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* ---------- Content ---------- */
+blockquote {
+	font-size: 1.2em;
+	font-style: italic;
+}
+
+.card > p {
+	color: var(--muted);
+}
+
+h2 + p {
+	font-size: 1.1rem;
+}
+
 h2::before {
 	content: "// ";
-	color: hsl(37, 91%, 55%);
+	color: var(--accent);
 }
 
 h2 + p::first-line {
 	font-weight: 600;
 }
 
-/* ---------- Link states ---------- */
-a:link {
-	color: #1f5fa8;
-}
-
-a:visited {
-	color: #6a3fa0;
-}
-
-a:hover {
-	color: hsl(37, 91%, 45%);
-	text-decoration: underline;
-}
-
-a:active {
-	color: #b03a2e;
-}
-
-.btn:hover {
-	background-color: #174a84;
-}
-
-.btn-secondary:hover {
-	background-color: #445566;
-}
-
-.card:hover {
-	background-color: #f4f6f9;
-}
-
 ol li:first-child {
 	font-weight: 600;
 }
 
+code,
+pre {
+	font-family: 'Courier New', monospace;
+}
+
+/* ---------- Media ---------- */
+.card img,
+video {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+.card img {
+	opacity: 0.85;
+}
+
+.card:hover {
+	background-color: var(--light);
+}
+
+.card:hover img {
+	opacity: 1;
+}
+
+iframe {
+	display: block;
+	max-width: 100%;
+}
+
+/* ---------- Forms and tables ---------- */
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+	border: 2px solid var(--primary);
+	font-family: inherit;
+	font-size: 1rem;
+	padding: 0.4rem;
+}
+
+fieldset {
+	margin: 0 0 1rem;
+	padding: 1rem;
+	border: 2px solid var(--border);
+}
+
+legend ~ label,
+legend ~ p label {
+	font-weight: 600;
+}
+
+label[for^="lvl"] {
+	display: inline-block;
+	width: 7rem;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+th,
+td {
+	padding: 0.5rem;
+	border: 1px solid var(--border);
+}
+
 tbody tr:nth-child(even) {
-	background-color: #eef2f7;
+	background-color: #eaf1ef;
+}
+
+#skills > ul > li:nth-child(1) ul {
+	list-style-type: square;
+}
+
+#skills > ul > li:nth-child(2) ul {
+	list-style-type: circle;
+}
+
+/* ---------- Attributes and states ---------- */
+abbr[title] {
+	cursor: help;
+	text-decoration: underline dotted;
+}
+
+[class*="btn"] {
+	text-transform: uppercase;
+	letter-spacing: 1px;
+}
+
+.btn:hover {
+	background-color: var(--primary-dark);
+	background-image: linear-gradient(135deg, var(--primary-dark), var(--deep-teal));
+}
+
+.btn-secondary:hover {
+	background-color: #465e63;
+	background-image: none;
+}
+
+header .btn:hover {
+	background-color: hsl(32, 90%, 50%);
+	background-image: none;
+}
+
+dialog::backdrop {
+	background-color: rgba(18, 66, 74, 0.6);
 }
