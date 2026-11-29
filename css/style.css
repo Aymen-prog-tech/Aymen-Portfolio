@@ -20,14 +20,28 @@ body {
 	line-height: 1.6;
 }
 
+/* ---------- Headings ---------- */
+h1,
+h2,
+h3 {
+	line-height: 1.2;
+	font-weight: 600;
+}
+
 h1 {
 	color: #1f5fa8;
 	font-size: 2.5rem;
+	text-align: center;
+	font-weight: 700;
+	text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
 }
 
 h2 {
 	color: rgb(31, 95, 168);
 	font-size: 1.8rem;
+	text-transform: uppercase;
+	letter-spacing: 2px;
+	font-weight: 600;
 }
 
 h3 {
@@ -39,16 +53,33 @@ mark {
 	background-color: rgba(245, 166, 35, 0.35);
 }
 
-h1 {
+/* ---------- Components ---------- */
+.tagline {
 	text-align: center;
-	font-weight: 700;
-	text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+	font-size: 1.2rem;
+	color: #5a6b7d;
+	letter-spacing: 1px;
 }
 
-h2 {
-	text-transform: uppercase;
-	letter-spacing: 2px;
-	font-weight: 600;
+.btn {
+	background-color: #1f5fa8;
+	color: white;
+	font-family: inherit;
+	font-size: 1rem;
+	border: none;
+	cursor: pointer;
+}
+
+.btn-secondary {
+	background-color: #5a6b7d;
+}
+
+.card {
+	background-color: white;
+}
+
+#contact {
+	background-color: #e8eef6;
 }
 
 a {
@@ -59,6 +90,25 @@ a {
 blockquote {
 	font-size: 1.2em;
 	font-style: italic;
+}
+
+nav a {
+	font-weight: 600;
+	text-transform: uppercase;
+	font-size: 0.9rem;
+}
+
+.card > p {
+	color: #5a6b7d;
+}
+
+h2 + p {
+	font-size: 1.1rem;
+}
+
+legend ~ label,
+legend ~ p label {
+	font-weight: 600;
 }
 
 code,
