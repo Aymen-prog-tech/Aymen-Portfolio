@@ -135,7 +135,7 @@ JavaScript.</p>
     <dd>The code editor I use for every lab.</dd> 
     <dt>Chrome DevTools</dt> 
     <dd>Inspects the HTML of any page and helps me find mistakes.</dd> 
-    <dt>Git and GitHub</dt> git 
+    <dt>Git and GitHub</dt>
     <dd>Saves versions of my code and shares my projects online.</dd> 
 </dl>
 </aside>
@@ -382,18 +382,27 @@ href="mailto:" alt="Email">
 
     const chart = document.getElementById('skillChart');
     const chartCtx = chart.getContext('2d');
-    chartCtx.fillStyle = "#0b6f78";
-    chartCtx.fillRect(20, 34, 40, 96);
-    chartCtx.fillRect(90, 46, 40, 84);
-    chartCtx.fillRect(160, 106, 40, 24);
-    chartCtx.fillRect(230, 94, 40, 36);
-    chartCtx.fillStyle = "black";
-    chartCtx.font = "12px Arial";
-    chartCtx.textAlign = "center";
-    chartCtx.fillText("HTML", 40, 146);
-    chartCtx.fillText("Python", 110, 146);
-    chartCtx.fillText("JavaScript", 180, 146);
-    chartCtx.fillText("CSS", 250, 146);
+    const drawSkillChart = () => {
+        chartCtx.clearRect(0, 0, chart.width, chart.height);
+        chartCtx.fillStyle = getComputedStyle(document.documentElement)
+            .getPropertyValue('--primary').trim();
+        chartCtx.fillRect(20, 34, 40, 96);
+        chartCtx.fillRect(90, 46, 40, 84);
+        chartCtx.fillRect(160, 106, 40, 24);
+        chartCtx.fillRect(230, 94, 40, 36);
+        chartCtx.fillStyle = getComputedStyle(document.body).color;
+        chartCtx.font = "12px Arial";
+        chartCtx.textAlign = "center";
+        chartCtx.textBaseline = "alphabetic";
+        chartCtx.fillText("HTML", 40, 142);
+        chartCtx.fillText("Python", 110, 142);
+        chartCtx.fillText("JavaScript", 180, 142);
+        chartCtx.fillText("CSS", 250, 142);
+    };
+
+    drawSkillChart();
+    window.matchMedia('(prefers-color-scheme: dark)')
+        .addEventListener('change', drawSkillChart);
 </script>
 <a href="#top" class="back-to-top">↑ Top</a>
 </body>
