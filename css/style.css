@@ -1,21 +1,17 @@
-/* ==========================================
-   Portfolio stylesheet - Aymen Nigussie
-   ========================================== */
-/* Palette
-   Primary  #0b6f78   (teal)
-   Dark     #1c3238   (ink)
-   Accent   hsl(32, 90%, 58%)   (amber)
-   Light    #f4f7f6   (cool white)
-*/
+/* ---------- Variables ---------- */
 :root {
-	--primary: #0b6f78;
-	--primary-dark: #07545d;
-	--deep-teal: #12424a;
-	--dark: #1c3238;
-	--accent: hsl(32, 90%, 58%);
-	--light: #f4f7f6;
-	--muted: #60777b;
-	--border: #d4dfdc;
+	--primary: #1f5fa8;
+	--primary-dark: #0b2d55;
+	--accent: hsl(37, 91%, 55%);
+	--text: #22313f;
+	--muted: #5a6b7d;
+	--bg: #f4f6f9;
+	--surface: white;
+	--border: #d5dde8;
+	--overlay: rgba(255, 255, 255, 0.88);
+	--glow: #fff3dc;
+	--space: 1rem;
+	--radius: 0.5rem;
 }
 
 /* ---------- Reset ---------- */
@@ -30,8 +26,8 @@ html {
 
 body {
 	margin: 0;
-	background-color: var(--light);
-	color: var(--dark);
+	background-color: var(--bg);
+	color: var(--text);
 	font-family: 'DM Sans', Arial, sans-serif;
 	font-size: 1rem;
 	line-height: 1.6;
@@ -41,14 +37,14 @@ body {
 main {
 	max-width: 700px;
 	margin: 0 auto;
-	padding: 0 1rem;
+	padding: 0 var(--space);
 }
 
 header {
 	text-align: center;
 	padding: 2rem 1rem;
 	background-image: url("../images/pattern.png?v=2"),
-		linear-gradient(135deg, var(--primary), var(--deep-teal));
+		linear-gradient(135deg, var(--primary), var(--primary-dark));
 	color: white;
 }
 
@@ -56,7 +52,7 @@ footer {
 	text-align: center;
 	padding: 1.5rem 1rem;
 	margin-top: 3rem;
-	background-color: var(--dark);
+	background-color: #22313f;
 	color: rgba(255, 255, 255, 0.8);
 }
 
@@ -88,7 +84,7 @@ h1 {
 }
 
 h2 {
-	color: rgb(11, 111, 120);
+	color: var(--primary);
 	font-size: 1.8rem;
 	text-transform: uppercase;
 	letter-spacing: 2px;
@@ -96,7 +92,7 @@ h2 {
 }
 
 h3 {
-	color: hsl(187, 82%, 25%);
+	color: var(--primary);
 	font-size: 1.2rem;
 }
 
@@ -121,6 +117,7 @@ mark {
 	padding: 0.6rem 1.2rem;
 	margin: 0.5rem 0.25rem 0 0;
 	border: none;
+	border-radius: var(--radius);
 	cursor: pointer;
 }
 
@@ -132,21 +129,22 @@ mark {
 header .btn {
 	background-color: var(--accent);
 	background-image: none;
-	color: var(--dark);
+	color: #22313f;
 }
 
 .card {
-	background-color: white;
+	background-color: var(--surface);
 	padding: 1rem 1.5rem;
 	margin: 1rem 0;
 	border: 1px solid var(--border);
 	border-left: 4px solid var(--accent);
+	border-radius: var(--radius);
 	position: relative;
 }
 
 /* ---------- Sections ---------- */
 #contact {
-	background-image: linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.88)),
+	background-image: linear-gradient(var(--overlay), var(--overlay)),
 		url("../images/contact-bg.jpg");
 	background-size: cover;
 	background-position: center;
@@ -161,7 +159,7 @@ aside {
 
 aside {
 	border-left: 6px solid var(--accent);
-	background-image: radial-gradient(circle at top left, #fff0dc, white 70%);
+	background-image: radial-gradient(circle at top left, var(--glow), var(--surface) 70%);
 }
 
 /* ---------- Links and navigation ---------- */
@@ -283,7 +281,7 @@ video {
 }
 
 .card:hover {
-	background-color: var(--light);
+	background-color: var(--bg);
 }
 
 .card:hover img {
@@ -306,6 +304,8 @@ textarea {
 	font-family: inherit;
 	font-size: 1rem;
 	padding: 0.4rem;
+	background-color: var(--surface);
+	color: var(--text);
 }
 
 fieldset {
@@ -327,6 +327,7 @@ label[for^="lvl"] {
 table {
 	width: 100%;
 	border-collapse: collapse;
+	background-color: var(--surface);
 }
 
 th,
@@ -336,7 +337,7 @@ td {
 }
 
 tbody tr:nth-child(even) {
-	background-color: #eaf1ef;
+	background-color: var(--bg);
 }
 
 #skills > ul > li:nth-child(1) ul {
@@ -360,7 +361,7 @@ abbr[title] {
 
 .btn:hover {
 	background-color: var(--primary-dark);
-	background-image: linear-gradient(135deg, var(--primary-dark), var(--deep-teal));
+	background-image: linear-gradient(135deg, var(--primary-dark), var(--primary));
 }
 
 .btn-secondary:hover {
@@ -409,7 +410,7 @@ body > nav {
 	position: sticky;
 	top: 0;
 	z-index: 100;
-	background-color: #0b2d55;
+	background-color: var(--primary-dark);
 	text-align: center;
 	padding: 0.5rem;
 	display: flex;
@@ -422,7 +423,7 @@ a.back-to-top {
 	z-index: 100;
 	bottom: 1.5rem;
 	right: 1.5rem;
-	background-color: hsl(37, 91%, 55%);
+	background-color: var(--accent);
 	color: #22313f;
 	padding: 0.5rem 1rem;
 	font-weight: 600;
@@ -432,7 +433,7 @@ a.back-to-top {
 	position: absolute;
 	top: 0.75rem;
 	right: 0.75rem;
-	background-color: hsl(37, 91%, 55%);
+	background-color: var(--accent);
 	color: #22313f;
 	font-size: 0.75rem;
 	padding: 0.2rem 0.6rem;
@@ -452,8 +453,9 @@ a.back-to-top {
 	width: 90%;
 	max-width: 420px;
 	padding: 2rem;
-	background-color: white;
-	border: 1px solid #d5dde8;
+	background-color: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
 	text-align: center;
 }
 
@@ -502,8 +504,9 @@ footer p {
 .contact-links p {
 	margin: 0;
 	padding: 0.4rem 0.8rem;
-	background-color: white;
-	border: 1px solid #d5dde8;
+	background-color: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
 }
 
 .skill-level {
