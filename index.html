@@ -15,27 +15,26 @@ developer, HTML">
     <link rel="stylesheet" href="css/style.css">
 </head> 
 <body> 
-     <header id="top">
-   
+<header id="top">
     <canvas id="logo" width="120" height="120">
         Aymen Nigussie logo
     </canvas>
-
- <h1>Aymen Nigussie</h1> 
-
- <img src="images/profile.jpg" 
-     alt="Portrait of Aymen Nigussie smiling" 
-     title="Aymen Nigussie" 
-     width="200" height="200"> 
-<p class="tagline">Software Engineering student and aspiring web developer.</p> 
-<button class="btn" type="button" onclick="document.getElementById('hireDialog').showModal()">Hire me</button>
-<dialog id="hireDialog">
-  <h2>Available for internships</h2>
-    <p>I am available for internships and freelance web projects from June 2027.</p>
-    <p><a href="#contact">Send me a message</a> or <a href="files/cv.pdf" download>download my <abbr title="Curriculum Vitae">CV</abbr></a>.</p>
-  <button type="button" onclick="document.getElementById('hireDialog').close()">Close</button>
-</dialog>
- </header>
+    <img src="images/profile.jpg"
+         alt="Portrait of Aymen Nigussie smiling"
+         title="Aymen Nigussie"
+         width="200" height="200">
+    <div class="hero-text">
+        <h1>Aymen Nigussie</h1>
+        <p class="tagline">Software Engineering student and aspiring web developer.</p>
+        <button class="btn" type="button" onclick="document.getElementById('hireDialog').showModal()">Hire me</button>
+        <dialog id="hireDialog">
+            <h2>Available for internships</h2>
+            <p>I am available for internships and freelance web projects from June 2027.</p>
+            <p><a href="#contact">Send me a message</a> or <a href="files/cv.pdf" download>download my <abbr title="Curriculum Vitae">CV</abbr></a>.</p>
+            <button type="button" onclick="document.getElementById('hireDialog').close()">Close</button>
+        </dialog>
+    </div>
+</header>
 
 <nav>
     <a href="#about">About</a>
@@ -106,10 +105,10 @@ JavaScript.</p>
     </li> 
 </ul>
 <h3>Skill Levels</h3>
-<p><label for="lvl-html">HTML</label> <meter id="lvl-html" min="0" max="100" low="40" high="70" optimum="80" value="80">80%</meter> 80%</p>
-<p><label for="lvl-python">Python</label> <meter id="lvl-python" min="0" max="100" low="40" high="70" optimum="80" value="70">70%</meter> 70%</p>
-<p><label for="lvl-javascript">JavaScript</label> <meter id="lvl-javascript" min="0" max="100" low="40" high="70" optimum="80" value="20">20%</meter> 20%</p>
-<p><label for="lvl-css">CSS</label> <meter id="lvl-css" min="0" max="100" low="40" high="70" optimum="80" value="30">30%</meter> 30%</p>
+<p class="skill-level"><label for="lvl-html">HTML</label> <meter id="lvl-html" min="0" max="100" low="40" high="70" optimum="80" value="80">80%</meter> 80%</p>
+<p class="skill-level"><label for="lvl-python">Python</label> <meter id="lvl-python" min="0" max="100" low="40" high="70" optimum="80" value="70">70%</meter> 70%</p>
+<p class="skill-level"><label for="lvl-javascript">JavaScript</label> <meter id="lvl-javascript" min="0" max="100" low="40" high="70" optimum="80" value="20">20%</meter> 20%</p>
+<p class="skill-level"><label for="lvl-css">CSS</label> <meter id="lvl-css" min="0" max="100" low="40" high="70" optimum="80" value="30">30%</meter> 30%</p>
 <canvas id="skillChart" width="300" height="150">
     Skill levels chart
 </canvas>
@@ -241,12 +240,14 @@ print("Hello", i)
     <section id="contact">
 <h2>Contact</h2> 
 <p>Address:<br>Addis Ababa,<br>Ethiopia</p> 
+    <div class="contact-links">
 <p>Email: <a href="aymennigussie@gmail.com">aymennigussie@gmail.com</a></p> 
 <p>Phone: <a href="tel:+251974074150">+251&nbsp;911&nbsp;223&nbsp;344</a></p> 
 <p>GitHub: <a href="https://github.com/Aymen-prog-tech">github.com/Aymen-prog-tech</a></p> 
 <p>LinkedIn: <a 
 href="https://www.linkedin.com/in/aymennigussie">linkedin.com/in/aymennigussie</a></p> 
 <p><a href="files/cv.pdf" download>Download my CV (PDF)</a></p> 
+    </div>
 
 <h3>Connect with me</h3> 
 <img src="images/connect-banner.png" usemap="#connectmap" 
